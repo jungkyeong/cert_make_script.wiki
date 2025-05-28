@@ -18,7 +18,9 @@
 
 
 ### 참고 
-4.2안 버전은 명령어 베이스로 일단 돌려봤는데 잘 먹음
+4.2안 버전은 명령어 베이스로 일단 돌려봤는데 잘 먹었음
+
+
  2014  mkdir -p cert/CA cert/server cert/client
  2015  cd cert
  2016  openssl genrsa -out CA/ca.key 2048
