@@ -21,20 +21,20 @@
 4.2안 버전은 명령어 베이스로 일단 돌려봤는데 잘 먹었음
 
 
- 2014  mkdir -p cert/CA cert/server cert/client
- 2015  cd cert
- 2016  openssl genrsa -out CA/ca.key 2048
- 2017  openssl req -x509 -new -nodes -key CA/ca.key -sha256 -days 365   -out CA/ca.crt   -subj "/C=KR/ST=Seoul/L=Seoul/O=MyOrg/OU=CA/CN=MyRootCA"
- 2018  ls
- 2019  openssl genrsa -out server/server.key 2048
- 2020  openssl req -new -key server/server.key -out server/server.csr   -subj "/C=KR/ST=Seoul/L=Seoul/O=MyOrg/OU=Server/CN=localhost"
- 2021  openssl x509 -req -in server/server.csr -CA CA/ca.crt -CAkey CA/ca.key   -CAcreateserial -out server/server.crt -days 365 -sha256
- 2022  openssl genrsa -out client/client.key 2048
- 2023  openssl req -new -key client/client.key -out client/client.csr   -subj "/C=KR/ST=Seoul/L=Seoul/O=MyOrg/OU=Client/CN=myclient"
- 2024  openssl x509 -req -in client/client.csr -CA CA/ca.crt -CAkey CA/ca.key   -CAcreateserial -out client/client.crt -days 365 -sha256
- 2025  openssl verify -CAfile CA/ca.crt client/client.crt
- 2026  openssl verify -CAfile CA/ca.crt server/server.crt
- 2027  history
+*  2014  mkdir -p cert/CA cert/server cert/client
+*  2015  cd cert
+*  2016  openssl genrsa -out CA/ca.key 2048
+*  2017  openssl req -x509 -new -nodes -key CA/ca.key -sha256 -days 365   -out CA/ca.crt   -subj "/C=KR/ST=Seoul/L=Seoul/O=MyOrg/OU=CA/CN=MyRootCA"
+*  2018  ls
+*  2019  openssl genrsa -out server/server.key 2048
+*  2020  openssl req -new -key server/server.key -out server/server.csr   -subj "/C=KR/ST=Seoul/L=Seoul/O=MyOrg/OU=Server/CN=localhost"
+*  2021  openssl x509 -req -in server/server.csr -CA CA/ca.crt -CAkey CA/ca.key   -CAcreateserial -out server/server.crt -days 365 -sha256
+*  2022  openssl genrsa -out client/client.key 2048
+*  2023  openssl req -new -key client/client.key -out client/client.csr   -subj "/C=KR/ST=Seoul/L=Seoul/O=MyOrg/OU=Client/CN=myclient"
+*  2024  openssl x509 -req -in client/client.csr -CA CA/ca.crt -CAkey CA/ca.key   -CAcreateserial -out client/client.crt -days 365 -sha256
+*  2025  openssl verify -CAfile CA/ca.crt client/client.crt
+*  2026  openssl verify -CAfile CA/ca.crt server/server.crt
+*  2027  history
 
 
 
