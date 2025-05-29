@@ -20,13 +20,13 @@
 ### 참고 
 1. 스크립트 상 차이점(개인키 생성)
 * CA 검증 시는 비밀번호 미입력, 셀프 싸인 때는 스크립트 사용자가 직접 비밀번호 입력
-* -openssl genrsa -out CA/ca.key 2048
-* +openssl genrsa -aes128 -out CA/ca.key 2048
+_* -openssl genrsa -out CA/ca.key 2048_
+_* +openssl genrsa -aes128 -out CA/ca.key 2048_
 
 2. 스크립트 상 차이점(인증서 서명)
 * CA 검증 시는 CA 인증서가 서명에 포함되지만 셀프 싸인 때는 자신의 개인키를 사용하여 서명
-* -openssl x509 -req -days 365 -in server/server.csr -CA CA/ca.crt -CAkey CA/ca.key -CAcreateserial -out server/server.crt -sha256
-* +openssl x509 -req -days 365 -in server/server.csr -signkey server/server.key -out server/server.crt
+`* -openssl x509 -req -days 365 -in server/server.csr -CA CA/ca.crt -CAkey CA/ca.key -CAcreateserial -out server/server.crt -sha256`
+`* +openssl x509 -req -days 365 -in server/server.csr -signkey server/server.key -out server/server.crt`
 
 
 
